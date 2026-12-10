@@ -598,7 +598,11 @@ int disp_pwm_set_backlight_cmdq(enum disp_pwm_id_t id,
 	int index;
 	int abs_diff;
 	int max_level_1024;
-
+/* Backlight adjustment */
+	if (level_1024 >= 8)
+    	level_1024 = (level_1024 / 3) - 1;
+    if (level_1024==1)
+    	level_1024=2;
 	if ((DISP_PWM_ALL & id) == 0) {
 		PWM_ERR("[ERROR] invalid id = 0x%x", id);
 		return -EFAULT;
